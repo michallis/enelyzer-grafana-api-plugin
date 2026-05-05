@@ -34,7 +34,15 @@ export interface EnelyzerDataSourceOptions extends DataSourceJsonData {
   energyEfficiencyBaseUrl: string;
   assetBaseUrl: string;
   co2BaseUrl: string;
+  aclBaseUrl: string;
+  graphBaseUrl: string;
   authType: 'bearer' | 'basic' | 'none';
+  /**
+   * When true, Grafana's data source proxy forwards the logged-in user's
+   * OAuth/OIDC bearer token to the backend, overriding the static apiToken.
+   * This is the standard Grafana field name recognised by the proxy.
+   */
+  oauthPassThru: boolean;
 }
 
 export interface EnelyzerSecureJsonData {
@@ -55,7 +63,7 @@ export interface EndpointParam {
 
 export interface EndpointDefinition {
   id: string;
-  service: 'energy-efficiency' | 'asset' | 'co2';
+  service: 'energy-efficiency' | 'asset' | 'co2' | 'acl' | 'graph';
   alias: string;
   description: string;
   method: HttpMethod;
