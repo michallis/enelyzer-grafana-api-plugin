@@ -122,10 +122,7 @@ npm run build
 **Step 2: Create the ConfigMap from the dist folder**
 
 ```bash
-kubectl create configmap enelyzer-grafana-plugin \
-  --from-file=dist/ \
-  -n monitoring \
-  --dry-run=client -o yaml | kubectl apply -f -
+kubectl create configmap enelyzer-grafana-plugin --from-file=dist/ -n monitoring --dry-run=client -o yaml >> plugin_api_enelyzer.yaml | kubectl apply -f -
 ```
 
 **Step 3: Mount it in your Grafana Deployment**
